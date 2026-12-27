@@ -47,6 +47,7 @@ func _process(delta: float) -> void:
 	if icicle_list.size() > 0 and icicle_list[0].position.x < player.position.x - 1000.0:
 		icicle_list.pop_front().queue_free()
 	if can_restart and Input.is_action_just_pressed("jump"):
+		Globals.score = 0
 		get_tree().reload_current_scene()
 
 func spawn_icicles(x: float) -> void:
@@ -72,7 +73,7 @@ func _on_scored() -> void: #NEW
 	score_label.text = str(Globals.score)
 func _on_player_died() -> void: #NEW
 	game_over = true
-	message_label.text = "we NEED to deliver these presents santa\npress space to try again"
+	message_label.text = "we NEED to deliver these presents santa\npress jump to try again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	#"await" pauses this function for half a second so you can't instantly restart

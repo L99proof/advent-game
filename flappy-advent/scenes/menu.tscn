@@ -83,7 +83,7 @@ offset_top = 515.0
 offset_right = 780.416
 offset_bottom = 583.32
 text = "press space or left click to jump
-don't touch the spikes"
+someone trapped your rout so watch out!"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
