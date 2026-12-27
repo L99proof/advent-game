@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dxd1bxpu0idtl"]
+
+[ext_resource type="Script" uid="uid://maq4dvth44xm" path="res://scripts/menu.gd" id="1_con2f"]
+[ext_resource type="StyleBox" uid="uid://kep54hba4fcg" path="res://other/style_box_flat.tres" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://bj0ubmwpi4fch" path="res://other/wierd-santa.png" id="2_vjb58"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqeox"]
+bg_color = Color(0, 0, 0, 0.36862746)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjb58"]
+bg_color = Color(0.173551, 0.42022902, 0.5880379, 0.36862746)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Menu" type="Control" unique_id=136460405]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_con2f")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1951561214]
+z_index = -1
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_vjb58")
+
+[node name="Label" type="Label" parent="." unique_id=406238251]
+layout_mode = 0
+offset_left = -238.0
+offset_top = 22.0
+offset_right = 1391.0
+offset_bottom = 319.0
+theme_override_font_sizes/font_size = 64
+text = "SANTA NEEDS TO DELIVER THOSE 
+PRESENTS NOW!!!!!!"
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1880345606]
+anchor_mode = 0
+
+[node name="Button" type="Button" parent="." unique_id=1428092481]
+z_index = 1
+layout_mode = 0
+offset_left = 387.0
+offset_top = 263.0
+offset_right = 792.0
+offset_bottom = 488.0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("1_yqeox")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yqeox")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vjb58")
+text = "START!!!!!"
+
+[node name="Label2" type="Label" parent="." unique_id=1465349881]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.017
+anchor_bottom = 0.035
+offset_left = 392.0
+offset_top = 515.0
+offset_right = 780.416
+offset_bottom = 583.32
+text = "press space or left click to jump
+don't touch the spikes"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://lmxq6mb26coc"]
+
+[ext_resource type="Script" uid="uid://b5ggi30j31ito" path="res://scripts/world.gd" id="1_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://db4mikklrtf4" path="res://scenes/santa.tscn" id="2_k0juu"]
+[ext_resource type="Texture2D" uid="uid://c3117lkdpt7pb" path="res://other/backround.png" id="3_71j4m"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vddbn"]
+distance = -121.0
+
+[node name="world" type="Node2D" unique_id=913370788]
+script = ExtResource("1_4wyf3")
+metadata/_edit_horizontal_guides_ = [-341.0, 120.0]
+metadata/_edit_vertical_guides_ = [499.0, 0.0]
+
+[node name="santa" parent="." unique_id=1373914379 instance=ExtResource("2_k0juu")]
+position = Vector2(138, -61)
+
+[node name="Camera2D" type="Camera2D" parent="santa" unique_id=1506075362]
+offset = Vector2(150, 0)
+zoom = Vector2(2, 2)
+limit_top = -204
+limit_bottom = 120
+drag_top_margin = 1.0
+drag_bottom_margin = 1.0
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1959415015]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=2040709525]
+z_index = -1
+position = Vector2(576.5, -41.750004)
+scale = Vector2(1, 1.007764)
+texture = ExtResource("3_71j4m")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=157829231]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1482252007]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "score: 0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=465021993]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "press space to jump..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1772232854]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1522666847]
+shape = SubResource("WorldBoundaryShape2D_vddbn")

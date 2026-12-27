@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://db4mikklrtf4"]
+
+[ext_resource type="Script" uid="uid://dujdh7hik0una" path="res://scripts/character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://skukjkojrvk1" path="res://other/teslapic.png" id="2_g2brh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fj7yv"]
+size = Vector2(26, 20)
+
+[node name="santa" type="CharacterBody2D" unique_id=1373914379]
+script = ExtResource("1_ij6vw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627017790]
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1732940951]
+position = Vector2(4, 5)
+scale = Vector2(0.078125, 0.110733695)
+texture = ExtResource("2_g2brh")

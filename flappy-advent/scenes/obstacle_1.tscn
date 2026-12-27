@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dfs8xnh3xxy5m"]
+
+[ext_resource type="Texture2D" uid="uid://bxq0ubseuwpvg" path="res://icon.svg" id="1_nwba6"]
+[ext_resource type="Script" uid="uid://c3ufkhbeaipdd" path="res://scenes/area_2d.gd" id="2_2ptvq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vddbn"]
+size = Vector2(64, 250)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tv4mw"]
+normal = Vector2(-1, 0)
+
+[node name="obstacle1" type="StaticBody2D" unique_id=1607714613]
+metadata/_edit_vertical_guides_ = [-24.0, 10.0]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1723393088]
+position = Vector2(0, 125.75)
+shape = SubResource("RectangleShape2D_vddbn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=850852943]
+modulate = Color(0.99999994, 0.82221365, 0.52875966, 1)
+position = Vector2(-1.4305115e-06, 125.75)
+scale = Vector2(0.49999997, 1.957031)
+texture = ExtResource("1_nwba6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=972726544]
+script = ExtResource("2_2ptvq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1063603252]
+position = Vector2(-91, 1)
+shape = SubResource("WorldBoundaryShape2D_tv4mw")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
